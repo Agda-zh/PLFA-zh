@@ -9,6 +9,8 @@ If you plan to contribute to the book, and wish to build the book locally, you w
 Please start by following the instructions for readers in [Getting Started](/GettingStarted/#getting-started-for-readers).
 This should leave you with a working installation of basic development tools, Haskell, Agda, the standard library, and PLFA.
 
+If you use Nix, run `nix develop` from the repository root instead. The development shell provides Agda 2.8.0.2, GHC and Cabal, Node.js, Ruby and Bundler, and EPUBCheck, and registers the bundled standard library and PLFA as Agda libraries. Run `npm install` and `bundle install` once for the Node.js and Ruby dependencies.
+
 ### Building, Viewing, and Basic Testing
 
 Building the book requires the latest version of [Node.js][nodejs], which is used at various stages to compile and test HTML, CSS, and JavaScript.
