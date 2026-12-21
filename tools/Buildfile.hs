@@ -846,7 +846,7 @@ htmlMinifier cmdOutput cmdOpts args stdin =
           -- truncates output larger than the pipe buffer (64 KiB) when stdout
           -- is a pipe. Write to a temporary file instead and read it back.
           withTempFile $ \tmp -> do
-            npmExec (stdinCmdOpt : cmdOpts) "html-minifier" (["--output=" <> tmp] <> args)
+            () <- npmExec (stdinCmdOpt : cmdOpts) "html-minifier" (["--output=" <> tmp] <> args)
             liftIO (LazyText.toStrict . LazyText.decodeUtf8 <$> LazyByteString.readFile tmp)
 
 --------------------------------------------------------------------------------
