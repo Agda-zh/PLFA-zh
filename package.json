@@ -3,6 +3,6 @@
     "browser-sync": "^3.0.4",
     "html-validate": "^11.29.0",
     "html-minifier": "^4.0.0",
-    "sass": "^1.99.0"
+    "sass": "^2.1.0"
   }
 }
