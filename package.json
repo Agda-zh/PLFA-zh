@@ -2,7 +2,7 @@
   "devDependencies": {
     "browser-sync": "^3.0.4",
     "html-validate": "^11.29.0",
-    "html-minifier": "^4.0.0",
+    "html-minifier": "^5.5.3",
     "sass": "^2.1.0"
   }
 }
