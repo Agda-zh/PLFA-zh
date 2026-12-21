@@ -32,7 +32,6 @@ import Data.List qualified as List
 import Data.Maybe (fromMaybe, isJust, isNothing, maybeToList)
 import Data.Text (Text)
 import Data.Text qualified as Text
-import Data.Text.Encoding qualified as Text
 import Data.Text.Lazy qualified as LazyText
 import Data.Text.Lazy.Encoding qualified as LazyText
 import Data.Traversable (for)
@@ -826,8 +825,7 @@ defaultHtmlMinifierArgs =
     "--remove-comments",
     "--remove-empty-attributes",
     "--remove-redundant-attributes",
-    "--remove-script-type-attributes",
-    "--remove-style-link-type-attributes"
+    "--remove-default-type-attributes"
   ]
 
 htmlMinifier :: (HasCallStack) => CmdOutput r -> [CmdOption] -> [String] -> LazyText.Text -> Action r
@@ -843,9 +841,13 @@ htmlMinifier cmdOutput cmdOpts args stdin =
       case cmdOutput of
         OutputToFile out ->
           npmExec (stdinCmdOpt : cmdOpts) "html-minifier" (["--output=" <> out] <> args)
-        OutputToText -> do
-          Stdout minifiedHtml <- npmExec (stdinCmdOpt : cmdOpts) "html-minifier" args
-          return (Text.decodeUtf8 minifiedHtml)
+        OutputToText ->
+          -- html-minifier 5 exits immediately after writing to stdout, which
+          -- truncates output larger than the pipe buffer (64 KiB) when stdout
+          -- is a pipe. Write to a temporary file instead and read it back.
+          withTempFile $ \tmp -> do
+            () <- npmExec (stdinCmdOpt : cmdOpts) "html-minifier" (["--output=" <> tmp] <> args)
+            liftIO (LazyText.toStrict . LazyText.decodeUtf8 <$> LazyByteString.readFile tmp)
 
 --------------------------------------------------------------------------------
 -- HTML5 post-processing
